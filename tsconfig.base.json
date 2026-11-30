@@ -16,13 +16,12 @@
     "forceConsistentCasingInFileNames": true,
     "allowJs": false,
     "incremental": true,
-    "baseUrl": ".",
     "paths": {
-      "@takeaseat/ui": ["packages/ui/src/index.ts"],
-      "@takeaseat/ui/*": ["packages/ui/src/*"],
-      "@takeaseat/types": ["packages/types/src/index.ts"],
-      "@takeaseat/types/generated": ["packages/types/src/generated/index.ts"],
-      "@takeaseat/types/generated/*": ["packages/types/src/generated/*"]
+      "@takeaseat/ui": ["./packages/ui/src/index.ts"],
+      "@takeaseat/ui/*": ["./packages/ui/src/*"],
+      "@takeaseat/types": ["./packages/types/src/index.ts"],
+      "@takeaseat/types/generated": ["./packages/types/src/generated/index.ts"],
+      "@takeaseat/types/generated/*": ["./packages/types/src/generated/*"]
     }
   }
 }

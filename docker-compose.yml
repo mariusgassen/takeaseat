@@ -29,7 +29,7 @@ services:
     command: start-from-init --masterkeyFromEnv --tlsMode disabled
     environment:
       ZITADEL_MASTERKEY: ${ZITADEL_MASTERKEY}
-      ZITADEL_DATABASE_POSTGRES_HOST: postgres
+      ZITADEL_DATABASE_POSTGRES_HOST: takeaseat_postgres
       ZITADEL_DATABASE_POSTGRES_PORT: 5432
       ZITADEL_DATABASE_POSTGRES_DATABASE: zitadel
       ZITADEL_DATABASE_POSTGRES_USER_USERNAME: zitadel
@@ -42,7 +42,7 @@ services:
       ZITADEL_EXTERNALPORT: ${ZITADEL_PORT:-8080}
       ZITADEL_EXTERNALSECURE: ${ZITADEL_SECURE:-"false"}
     depends_on:
-      postgres:
+      takeaseat_postgres:
         condition: service_healthy
 
   takeaseat_api:
@@ -51,13 +51,13 @@ services:
       dockerfile: Dockerfile
     restart: unless-stopped
     environment:
-      POSTGRES_URL: postgres://takeaseat:takeaseat@postgres:5432/takeaseat
-      REDIS_URL: redis://redis:6379
+      POSTGRES_URL: postgres://takeaseat:takeaseat@takeaseat_postgres:5432/takeaseat
+      REDIS_URL: redis://takeaseat_redis:6379
       REDIS_PASSWORD: ${REDIS_PASSWORD:-}
-      ZITADEL_ISSUER_URL: http://zitadel:8080
+      ZITADEL_ISSUER_URL: http://takeaseat_zitadel:8080
       API_PORT: "8000"
     depends_on:
-      postgres:
+      takeaseat_postgres:
         condition: service_healthy
 
   takeaseat_web:
@@ -66,9 +66,9 @@ services:
       dockerfile: apps/web/Dockerfile
     restart: unless-stopped
     environment:
-      NEXT_PUBLIC_API_URL: http://api:8000
+      NEXT_PUBLIC_API_URL: http://takeaseat_api:8000
     depends_on:
-      - api
+      - takeaseat_api
 
 volumes:
   postgres_data:
