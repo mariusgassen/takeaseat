@@ -16,6 +16,8 @@ RUN npm run build --workspace=@takeaseat/web
 
 FROM node:26-alpine
 WORKDIR /app
+# Remove npm/corepack from the runtime image (unused at runtime and bundles vulnerable tar/glob/minimatch)
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 COPY --from=builder /app/apps/web/public ./apps/web/public
 COPY --from=builder /app/apps/web/.next/standalone ./
 COPY --from=builder /app/apps/web/.next/static ./apps/web/.next/static
